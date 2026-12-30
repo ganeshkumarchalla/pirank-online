@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040711"/>
+      <stop offset="50%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <filter id="shadow3d" x="-15%" y="-15%" width="140%" height="150%">
+      <feDropShadow dx="14" dy="22" stdDeviation="16" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
+    <filter id="neon" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="420" rx="22" fill="url(#bg)"/>
+
+  <!-- Perspective 3D Grid Floor -->
+  <g stroke="#38bdf8" stroke-opacity="0.09" stroke-width="1">
+    <path d="M0 360 L1200 220 M0 300 L1200 160 M0 240 L1200 100 M0 180 L1200 40"/>
+    <path d="M180 0 L420 420 M420 0 L660 420 M660 0 L900 420 M900 0 L1140 420"/>
+  </g>
+
+  <!-- Left 3D Extruded Hero Card -->
+  <g filter="url(#shadow3d)">
+    <polygon points="56,64 680,46 680,350 56,368" fill="#020617" opacity="0.7"/>
+    <rect x="44" y="48" width="626" height="306" rx="20" fill="url(#glass)" stroke="url(#cyanGlow)" stroke-opacity="0.45" stroke-width="1.5"/>
+  </g>
+
+  <text x="80" y="98" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3">PIRANK.ONLINE · OPEN ARCHITECTURE SHOWCASE</text>
+  <text x="80" y="156" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="800">Pi Rank</text>
+  <text x="80" y="198" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="18">Paywall-free Python &amp; DSA coding platform with</text>
+  <text x="80" y="224" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="18">in-browser WebAssembly execution, duels &amp; mock exams.</text>
+
+  <!-- 3D Stat Pills -->
+  <g transform="translate(80, 256)">
+    <rect width="175" height="62" rx="12" fill="#0ea5e9" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.55"/>
+    <text x="18" y="28" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800">1,000+</text>
+    <text x="18" y="48" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">USERS IN 10 DAYS</text>
+  </g>
+  <g transform="translate(272, 256)">
+    <rect width="175" height="62" rx="12" fill="#6366f1" fill-opacity="0.16" stroke="#818cf8" stroke-opacity="0.55"/>
+    <text x="18" y="28" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800">13,000+</text>
+    <text x="18" y="48" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">GA4 EVENTS</text>
+  </g>
+  <g transform="translate(464, 256)">
+    <rect width="175" height="62" rx="12" fill="#10b981" fill-opacity="0.16" stroke="#34d399" stroke-opacity="0.55"/>
+    <text x="18" y="28" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800">OWASP ZAP</text>
+    <text x="18" y="48" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">SELF-AUDITED</text>
+  </g>
+
+  <!-- Right 3D Floating Isometric Stack (4 Architectural Layers) -->
+  <g filter="url(#shadow3d)" transform="translate(730, 48)">
+    <!-- Layer 4 (Bottom): Encrypted Vault -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="5s" repeatCount="indefinite"/>
+      <polygon points="210,230 410,275 210,320 10,275" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+      <polygon points="10,275 210,320 210,342 10,297" fill="#064e3b" opacity="0.85"/>
+      <polygon points="210,320 410,275 410,297 210,342" fill="#065f46" opacity="0.85"/>
+      <text x="210" y="281" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">AES-256-GCM + HKDF VAULT</text>
+    </g>
+
+    <!-- Layer 3: Serverless Flask & Judge -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="4.5s" repeatCount="indefinite"/>
+      <polygon points="210,160 410,205 210,250 10,205" fill="#111827" stroke="#818cf8" stroke-width="1.5"/>
+      <polygon points="10,205 210,250 210,272 10,227" fill="#312e81" opacity="0.85"/>
+      <polygon points="210,250 410,205 410,227 210,272" fill="#3730a3" opacity="0.85"/>
+      <text x="210" y="211" text-anchor="middle" fill="#e0e7ff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">AST SANDBOX &amp; SERVERLESS API</text>
+    </g>
+
+    <!-- Layer 2: Edge Security & Rate Limit -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-8; 0,0" dur="4s" repeatCount="indefinite"/>
+      <polygon points="210,90 410,135 210,180 10,135" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+      <polygon points="10,135 210,180 210,202 10,157" fill="#78350f" opacity="0.85"/>
+      <polygon points="210,180 410,135 410,157 210,202" fill="#92400e" opacity="0.85"/>
+      <text x="210" y="141" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">SSL · FIREWALL · CSP · TURNSTILE</text>
+    </g>
+
+    <!-- Layer 1 (Top): Browser Pyodide IDE -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-10; 0,0" dur="3.5s" repeatCount="indefinite"/>
+      <polygon points="210,20 410,65 210,110 10,65" fill="#1e293b" stroke="#38bdf8" stroke-width="2" filter="url(#neon)"/>
+      <polygon points="10,65 210,110 210,132 10,87" fill="#0369a1" opacity="0.9"/>
+      <polygon points="210,110 410,65 410,87 210,132" fill="#0284c7" opacity="0.9"/>
+      <text x="210" y="71" text-anchor="middle" fill="#f0f9ff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">PYODIDE WEBASSEMBLY IDE</text>
+    </g>
+  </g>
+</svg>
