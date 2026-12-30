@@ -13,13 +13,13 @@
   <strong>Pi Rank (<a href="https://www.pirank.online">www.pirank.online</a>) is a free, paywall-free Python &amp; DSA coding platform built for learners — crossing 1,000+ active users and 13,000+ GA4 events within 10 days of launch.</strong>
 </p>
 
-[Launch Live Platform](https://www.pirank.online) · [3D Pipeline](#3d-execution--security-pipeline) · [UI Walkthrough](#3d-ui-walkthrough) · [Repository Structure](#repository-structure)
+[Launch Live Platform](https://www.pirank.online) · [Execution & Security Pipeline](#execution--security-pipeline) · [UI Walkthrough](#ui-walkthrough) · [Repository Structure](#repository-structure)
 
 </div>
 
 ---
 
-## 3D Execution & Security Pipeline
+## Execution & Security Pipeline
 
 <p align="center">
   <img src="./assets/3d-pirank-pipeline.svg" alt="3D Execution and Security Pipeline" width="100%" />
@@ -35,7 +35,7 @@
 
 ---
 
-## 3D UI Walkthrough
+## UI Walkthrough
 
 <table>
   <tr>

@@ -9,7 +9,7 @@
     </filter>
   </defs>
   <rect width="1200" height="290" rx="18" fill="url(#bgP)"/>
-  <text x="48" y="44" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">3D EXECUTION &amp; SECURITY PIPELINE</text>
+  <text x="48" y="44" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">EXECUTION &amp; SECURITY PIPELINE</text>
 
   <!-- Node 1 -->
   <g filter="url(#drop3d)" transform="translate(46, 72)">
