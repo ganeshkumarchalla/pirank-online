@@ -12113,7 +12113,7 @@ document.addEventListener("keydown", function (ev) {
   window._syncMobileChatViewport = syncVV;
 })();
 
-// ==================== PYTHON WORKSPACE (VS CODE LAYOUT) ====================
+// ==================== PYTHON WORKSPACE ====================
 const _WS_DEFAULT_CODE = `# Pi Rank Workspace — type Python, Java, C, C++ or JS (auto-detected)
 
 def add(a, b):
@@ -12470,7 +12470,7 @@ function initWorkspaceView() {
         ed.selectionStart = ed.selectionEnd = s + 1;
         return;
       }
-      // VS Code auto-closing pairs & wrap selection: (), [], {}, "", ''
+      // Auto-closing pairs & wrap selection: (), [], {}, "", ''
       if (!e.ctrlKey && !e.metaKey && !e.altKey && Object.prototype.hasOwnProperty.call(_WS_PAIRS, e.key)) {
         const close = _WS_PAIRS[e.key];
         e.preventDefault();
