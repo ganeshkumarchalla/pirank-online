@@ -1,0 +1,5 @@
+Contact: mailto:security@pirank.online
+Preferred-Languages: en
+Canonical: https://pirank.online/.well-known/security.txt
+Policy: https://pirank.online/
+Expires: 2027-12-31T23:59:59.000Z

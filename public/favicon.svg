@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1c1c24"/>
+      <stop offset="55%" stop-color="#111116"/>
+      <stop offset="100%" stop-color="#09090d"/>
+    </linearGradient>
+    <linearGradient id="pGrad" x1="18" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="28" y1="22" x2="48" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+  <!-- Sculpted P stem + upper bowl with signature diagonal rank notch -->
+  <path d="M20 50V17.5C20 14.4624 22.4624 12 25.5 12H35.5C43.5081 12 49 17.0442 49 24.5C49 31.9558 43.5081 37 35.5 37H27.5V50C27.5 51.1046 26.6046 52 25.5 52H22C20.8954 52 20 51.1046 20 50Z" fill="url(#pGrad)"/>
+  <!-- Negative-space precision counter & ascending rank cut -->
+  <path d="M27.5 19.5V29.5H35C38.866 29.5 41.5 27.4101 41.5 24.5C41.5 21.5899 38.866 19.5 35 19.5H27.5Z" fill="#0d0e13"/>
+  <!-- Signature jewel/fang accent on the bowl -->
+  <path d="M36.5 12H35.5C43.5081 12 49 17.0442 49 24.5C49 26.2 48.7 27.8 48.1 29.2L41.5 24.5C41.5 21.5899 38.866 19.5 35 19.5H31.5L36.5 12Z" fill="url(#accent)" fill-opacity="0.85"/>
+</svg>

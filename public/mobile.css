@@ -1,0 +1,266 @@
+/* ============================================================================
+ * Pi Rank — Dedicated Mobile Stylesheet (<= 860px ONLY)
+ * Loaded with media="(max-width: 860px)" so desktop (>= 861px) is NEVER affected.
+ * Put all future mobile-only UI overrides here — do NOT edit desktop rules
+ * in styles.css unless explicitly requested.
+ * ============================================================================ */
+
+/* Mobile Profile Picture Dropdown: ONLY Settings (with gear icon) + Logout (with logout icon) */
+/* Keep navbar theme toggle strictly desktop-only */
+#btn-theme-toggle,
+.nav-theme-desktop-only {
+  display: none !important;
+}
+#user-dropdown {
+  min-width: 196px !important;
+  padding: 6px !important;
+}
+#user-dropdown .ud-head {
+  padding: 8px 10px 9px !important;
+  margin-bottom: 4px !important;
+}
+#user-dropdown .ud-item.ud-desktop-only {
+  display: none !important;
+}
+#user-dropdown .ud-item:not(.hidden):not(.ud-desktop-only) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  padding: 9px 10px !important;
+  border-radius: 10px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  color: var(--ink) !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+#user-dropdown .ud-item:not(.hidden):not(.ud-desktop-only):hover {
+  background: rgba(15, 23, 42, 0.06) !important;
+}
+[data-theme="dark"] #user-dropdown .ud-item:not(.hidden):not(.ud-desktop-only):hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+#user-dropdown .ud-ico {
+  display: block !important;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+#user-dropdown .ud-item:hover .ud-ico {
+  color: var(--ink);
+}
+#user-dropdown .ud-item.ud-danger,
+#user-dropdown .ud-item.ud-danger .ud-ico {
+  color: #bf2600 !important;
+  font-weight: 600 !important;
+}
+[data-theme="dark"] #user-dropdown .ud-item.ud-danger,
+[data-theme="dark"] #user-dropdown .ud-item.ud-danger .ud-ico {
+  color: #ff6961 !important;
+}
+#user-dropdown .ud-item.ud-danger:hover {
+  background: rgba(191, 38, 0, 0.08) !important;
+}
+[data-theme="dark"] #user-dropdown .ud-item.ud-danger:hover {
+  background: rgba(255, 105, 97, 0.12) !important;
+}
+.view:not(.hidden) {
+  animation-duration: 0.12s !important;
+}
+.gutter {
+  font-size: 14px !important;
+  line-height: 22px !important;
+}
+.code-stage > pre.code-hl,
+.code-stage > textarea#code-editor,
+.code-stage > textarea#exam-code-editor,
+.code-stage > textarea#ws-code-editor {
+  font-size: 14px !important;
+  line-height: 22px !important;
+  padding: 12px 14px !important;
+  letter-spacing: 0 !important;
+  text-indent: 0 !important;
+  word-spacing: 0 !important;
+  tab-size: 4 !important;
+  -moz-tab-size: 4 !important;
+  -webkit-font-smoothing: auto !important;
+}
+.code-stage > textarea#ws-code-editor {
+  caret-color: #0f172a !important;
+  -webkit-text-fill-color: transparent !important;
+}
+[data-theme="dark"] .code-stage > textarea#ws-code-editor {
+  caret-color: #f8fafc !important;
+}
+[data-theme="dark"] .code-stage > pre.code-hl {
+  background: #0a0a0a !important;
+}
+
+/* ==================== MOBILE PYTHON WORKSPACE (<= 860px) ==================== */
+@media (max-width: 860px) {
+  #view-workspace:not(.hidden) {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 40 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    background: var(--bg) !important;
+  }
+  #view-workspace .ws-head {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px !important;
+    border-bottom: 1px solid var(--border) !important;
+    flex-shrink: 0 !important;
+    background: var(--bg) !important;
+  }
+  #view-workspace .ws-head h2 { font-size: 18px !important; margin: 0 !important; }
+  #view-workspace .ws-vscode-shell:not(.ws-fullscreen) {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+  #view-workspace .ws-tab-bar {
+    flex-shrink: 0 !important;
+    min-height: 40px !important;
+    padding: 0 8px 0 0 !important;
+  }
+  #view-workspace .mobile-keybar {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    overflow-x: auto !important;
+    padding: 6px 8px !important;
+    gap: 5px !important;
+  }
+  /* Critical: override global .editor-wrap { height: 250px; flex: none } so editor fills top & terminal pins to bottom */
+  #view-workspace .editor-wrap.ws-editor-wrap {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+  #view-workspace .ws-terminal-panel {
+    flex: 0 0 36dvh !important;
+    min-height: 150px !important;
+    max-height: 46dvh !important;
+    margin-top: auto !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+  #view-workspace .ws-hide-xs { display: none !important; }
+  #view-workspace .ws-show-xs { display: flex !important; }
+  #view-workspace .ws-file-tab { padding: 0 10px !important; }
+  #view-workspace .ws-term-out { font-size: 12.5px !important; padding: 8px 10px !important; }
+  #view-workspace .ws-debug-bar { flex-wrap: wrap !important; gap: 6px !important; flex-shrink: 0 !important; }
+  #view-workspace .ws-status { display: none !important; }
+  /* Fix mobile inline terminal input() cursor: use native touch/IME caret instead of offset mirror */
+  #view-workspace .ws-t-input-row { align-items: baseline !important; }
+  #view-workspace .ws-inline-stdin-mirror { display: none !important; }
+  #view-workspace .ws-inline-stdin {
+    caret-color: #0f172a !important;
+    font-size: 14px !important;
+    line-height: 20px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+  }
+  [data-theme="dark"] #view-workspace .ws-inline-stdin {
+    caret-color: #f8fafc !important;
+  }
+  #view-workspace .ws-vscode-shell.ws-fullscreen { z-index: 9995 !important; }
+}
+@media (max-width: 860px) {
+  .tut-video-card { border-radius: 12px; }
+  .tut-play-btn { width: 48px; height: 48px; }
+  .tut-vlang-overlay { top: 8px; right: 8px; }
+  .tut-vlang-cs .cs-trigger.tut-vlang-trigger { height: 28px; min-width: 86px; padding: 0 10px; font-size: 11.5px; gap: 5px; }
+  .tut-vlang-cs .cs-menu.tut-vlang-menu { left: auto; right: 0; min-width: 126px; }
+  .tut-video-meta { padding: 9px 11px 10px; gap: 3px; }
+  .tut-video-title { font-size: 12.5px; }
+  .tut-video-foot { font-size: 11.5px; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .tut-video-legal-sep { display: none; }
+  .tut-video-legal { font-size: 10.5px; }
+}
+@media (max-width: 860px) {
+  .resume-prob-card { padding: 11px 12px; gap: 10px; border-radius: 14px; }
+  .resume-prob-title { font-size: 13.5px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+  .resume-prob-meta { font-size: 11px; }
+  .resume-prob-btn { height: 30px; padding: 0 12px; font-size: 12px; }
+  .resume-prob-dismiss { width: 26px; height: 26px; font-size: 17px; }
+}
+@media (max-width: 860px) {
+  #signup-screen .su-title,
+  #signup-screen .auth-card h3 { white-space: nowrap; font-size: clamp(20px, 5.4vw, 24px) !important; }
+  #signup-screen .su-type-tagline { white-space: nowrap !important; font-size: clamp(12.5px, 3.4vw, 14px) !important; }
+  #signup-screen .su-steps-bar { gap: 5px !important; flex-wrap: nowrap !important; }
+  #signup-screen .su-step-pill {
+    font-size: clamp(10.5px, 2.9vw, 11.5px) !important;
+    padding: 0 7px !important;
+    height: 28px !important;
+    line-height: 28px !important;
+    white-space: nowrap !important;
+  }
+  #signup-screen .su-step-actions .btn,
+  #signup-screen .auth-tab { white-space: nowrap !important; }
+  #signup-screen .pr-site-footer-links,
+  #auth-screen .pr-site-footer-links {
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    gap: 4px 8px !important;
+    font-size: clamp(11px, 3vw, 12.5px) !important;
+  }
+}
+@media (max-width: 860px) {
+  .tut-mega-menu, .tut-mega-backdrop { display: none !important; }
+  .ws-lang-cs { margin-left: 4px; }
+  .ide-lang-cs .cs-trigger.ide-lang-trigger { height: 26px; padding: 0 8px; font-size: 11px; }
+}
+
+/* Mobile-only Python/Java switch in Tutorials (no hover mega-menu on touch) */
+@media (max-width: 860px) {
+  .tut-lang-switch { display: grid !important; }
+}
+
+/* Mobile MCQ Language Cards & Topic List */
+@media (max-width: 860px) {
+  .mcq-lang-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .mcq-lang-card { padding: 20px 20px; border-radius: 16px; }
+  .mcq-lang-name { font-size: 18px; }
+  .mcq-topic-row { padding: 13px 14px; gap: 10px; }
+  .mcq-topic-name { font-size: 14px; }
+  .mcq-quiz-head-left { flex-wrap: wrap; gap: 8px; }
+}
+
+/* Mobile Pseudocode Guide */
+@media (max-width: 860px) {
+  .ps-grid, .ps-kw-grid, .ps-mistakes { grid-template-columns: minmax(0, 1fr); }
+  .ps-panel { padding: 16px 15px; border-radius: 14px; }
+  .ps-kw-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .ps-kw-row span { text-align: left; }
+  .ps-kw-row:nth-last-child(2) { border-bottom: 1px solid var(--hairline); }
+  .ps-mistakes > div:nth-last-child(2) { border-bottom: 1px solid var(--hairline); }
+}

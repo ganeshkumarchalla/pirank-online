@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+Allow: /pirank-logo.png
+Allow: /og-image.jpg
+Allow: /favicon.svg
+Disallow: /api/
+Disallow: /dsa-bank/
+Disallow: /dsa-sheet.json
+Disallow: /faculty
+Disallow: /faculty-login
+Disallow: /profile
+Disallow: /settings
+Disallow: /security
+Disallow: /results
+Disallow: /reset-password
+
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: ClaudeBot
+User-agent: Bytespider
+User-agent: HTTrack
+User-agent: Scrapy
+Disallow: /
+
+Sitemap: https://pirank.online/sitemap.xml

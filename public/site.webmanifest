@@ -1,0 +1,52 @@
+{
+  "id": "/",
+  "name": "Pi Rank \u2014 Practice Programming",
+  "short_name": "Pi Rank",
+  "lang": "en",
+  "description": "Solve Python & Java coding challenges with instant judging, tutorials, 2,000+ MCQs & timed mock exams.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#05070c",
+  "theme_color": "#0f172a",
+  "categories": [
+    "education",
+    "developer",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/pirank-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pirank-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pirank-icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "orientation": "portrait-primary",
+  "shortcuts": [
+    {
+      "name": "Problems",
+      "short_name": "Problems",
+      "url": "/problems",
+      "icons": [
+        {
+          "src": "/pirank-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

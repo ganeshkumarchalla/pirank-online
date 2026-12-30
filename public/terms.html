@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Terms of Service — Platform Rules & Guidelines | Pi Rank</title>
+  <meta name="description" content="Pi Rank Terms of Service governing coding practice, exams, chat, and platform usage.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pirank.online/terms">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="256x256" href="/pirank-logo.png">
+  <script>try{var _t=localStorage.getItem("pyrank_theme");if(_t==="dark"||(!_t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}</script>
+  <link rel="stylesheet" href="/legal.css?v=20261227ft1">
+  <!-- Optional analytics & ads wait for user consent -->
+  <script src="/consent.js?v=20261227p2" defer></script>
+</head>
+<body>
+  <header class="ap-nav">
+    <div class="ap-nav-inner">
+      <a class="ap-brand" href="/"><img src="/pirank-logo.png" alt="Pi Rank" width="24" height="24" style="border-radius:6px;display:block;"><span>Pi Rank</span></a>
+      <nav class="ap-links" aria-label="Legal Navigation">
+        <a class="ap-link" href="/about">About</a>
+        <a class="ap-link" href="/contact">Contact</a>
+        <a class="ap-link" href="/privacy">Privacy<span class="ap-mob-hide"> Policy</span></a>
+        <a class="ap-link active" href="/terms">Terms<span class="ap-mob-hide"> of Service</span></a>
+        <button type="button" class="ap-theme-btn" id="legal-theme-btn" aria-label="Toggle light and dark theme" title="Toggle theme"><span class="ap-theme-knob" aria-hidden="true"></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ap-hero">
+    <h1>Pi Rank Terms of Service &amp; Security Charter</h1>
+    <p class="ap-updated">Updated December 26, 2026</p>
+    <p class="ap-lead">These binding Terms of Service and Platform Rules govern your access to Pi Rank (pirank.online), including the in-browser coding IDE, practice banks, coding duels, compete rooms, mock exams, verifiable credentials, APIs, and communication features.</p>
+  </div>
+  <hr class="ap-divider">
+
+  <main class="ap-body">
+    <nav class="ap-toc" aria-label="Contents">
+      <p class="ap-toc-title">Contents</p>
+      <ol>
+        <li><a href="#acceptance">Acceptance &amp; Binding Scope</a></li>
+        <li><a href="#accounts">Accounts &amp; Identity Integrity</a></li>
+        <li><a href="#security">Zero-Trust Security &amp; Anti-Tampering</a></li>
+        <li><a href="#crypto">Cryptographic Integrity &amp; Credentials</a></li>
+        <li><a href="#use">Permitted Use &amp; Anti-Scraping</a></li>
+        <li><a href="#conduct">Code of Conduct &amp; Fair Play</a></li>
+        <li><a href="#integrity">Exams, Proctoring &amp; Academic Integrity</a></li>
+        <li><a href="#ip">Intellectual Property</a></li>
+        <li><a href="#availability">Availability &amp; Enforcement</a></li>
+        <li><a href="#liability">Disclaimers &amp; Liability</a></li>
+        <li><a href="#advertising">Advertising &amp; Third Parties</a></li>
+        <li><a href="#legal-details">Additional Legal Terms</a></li>
+        <li><a href="#contact">Updates &amp; Contact</a></li>
+      </ol>
+    </nav>
+
+    <section id="acceptance">
+      <h2>1. Acceptance &amp; Binding Scope</h2>
+      <p>By accessing, browsing, authenticating with, or executing code on Pi Rank (<code>pirank.online</code>), you enter into a legally binding agreement to abide by these Terms of Service and our <a href="/privacy">Privacy<span class="ap-mob-hide"> Policy</span></a>. If you do not agree to every rule below, you must immediately cease all use of the platform.</p>
+    </section>
+
+    <section id="accounts">
+      <h2>2. Accounts &amp; Identity Integrity</h2>
+      <ul>
+        <li><strong>Verified Identity Only:</strong> Institutional accounts are strictly restricted to valid, authorized MyCamu roll numbers and official <code>@mbu.asia</code> email addresses. Incomplete, fabricated, or unverified identifiers are automatically rejected.</li>
+        <li><strong>One Person, One Account:</strong> Account sharing, credential trading, proxy logins, or submitting work on another student's behalf is strictly prohibited and results in immediate suspension and score invalidation.</li>
+        <li><strong>Credential Stewardship:</strong> You are solely responsible for safeguarding your password, OAuth sessions, and recovery links. Any action performed under your authenticated session is attributed to you.</li>
+      </ul>
+    </section>
+
+    <section id="security">
+      <h2>3. Zero-Trust Security &amp; Anti-Tampering Rules</h2>
+      <p>Pi Rank operates under a zero-trust security architecture. Without prior written authorization from Pi Rank security maintainers, you are strictly prohibited from:</p>
+      <ul>
+        <li><strong>ID &amp; Parameter Manipulation (IDOR/BOLA):</strong> Modifying, enumerating, or probing resource identifiers (including exam IDs, mock attempt IDs, duel IDs, room IDs, message IDs, or user IDs) to view, submit, or alter data belonging to another user or restricted scope.</li>
+        <li><strong>Automated Attacks &amp; Reconnaissance:</strong> Running vulnerability scanners, fuzzers, brute-force tools, headless scrapers, AI crawlers/assistants, or CLI HTTP clients against any Pi Rank route or API endpoint.</li>
+        <li><strong>Protocol &amp; Header Abuse:</strong> Attempting CSRF bypass, Origin/Host header spoofing, HTTP method/URL header smuggling, Turnstile/Bot Protection evasion, or anonymizer/proxy spoofing.</li>
+        <li><strong>Sandbox &amp; Infrastructure Abuse:</strong> Attempting to escape the code execution environment, exhaust memory/CPU, or interfere with edge WAF, rate-limiting, or database services.</li>
+      </ul>
+      <p><em>Active Defense Notice:</em> Pi Rank enforces automated multi-strike IP banning, edge WAF challenges, and real-time security telemetry. Violators may be permanently blocked and reported to relevant academic or legal authorities.</p>
+    </section>
+
+    <section id="crypto">
+      <h2>4. Cryptographic Integrity &amp; Verifiable Credentials</h2>
+      <p>Pi Rank issues tamper-evident coding credentials and submission receipts backed by asymmetric signatures (<code>Ed25519</code>) and post-quantum-resistant hashing and key derivation (<code>SHA3-512</code>, <code>HKDF-SHA512</code>, and <code>AES-256-GCM</code>). Forging, altering, misrepresenting, or attempting to spoof any Pi Rank credential, verification URL, or cryptographic digest is strictly prohibited and will result in permanent revocation and blacklisting.</p>
+    </section>
+
+    <section id="use">
+      <h2>5. Permitted Use &amp; Anti-Scraping</h2>
+      <p>Pi Rank grants you a limited, personal, non-exclusive, non-transferable, revocable license to use the platform for individual learning, classroom practice, and authorized academic assessments. You may <strong>not</strong> mirror, resell, bulk-export, reverse-engineer, or use any Pi Rank problem statements, hidden test suites, tutorials, or user profiles to train AI/ML models or build competing services.</p>
+    </section>
+
+    <section id="conduct">
+      <h2>6. Code of Conduct &amp; Fair Play</h2>
+      <ul>
+        <li><strong>Clean Communication:</strong> Do not spam Global Chat or direct messages, post external/phishing links, harass other learners, or share exam solutions during active assessments.</li>
+        <li><strong>Fair Competition:</strong> Match-fixing, win-trading, multi-account boosting, or exploiting timing bugs in Coding Duels, Compete Rooms, or Streak/XP leaderboards is prohibited. All XP, badges, and rankings gained through manipulation will be wiped.</li>
+      </ul>
+    </section>
+
+    <section id="integrity">
+      <h2>7. Exams, Proctoring &amp; Academic Integrity</h2>
+      <p>During timed mock exams and faculty-assigned assessments, all work must be strictly your own unaided effort. Exiting fullscreen, switching tabs/windows, pasting external solutions, or using unauthorized AI solvers/external tools may be recorded in integrity telemetry, flag your attempt for faculty review, or automatically terminate your submission.</p>
+    </section>
+
+    <section id="ip">
+      <h2>8. Intellectual Property</h2>
+      <p>You retain ownership of original code you author on Pi Rank, while granting Pi Rank a worldwide, royalty-free license to execute, grade, store, and display your submissions to you and authorized institutional faculty. All Pi Rank branding, UI/UX, problem banks, test cases, and cryptographic verification systems remain the exclusive intellectual property of Pi Rank.</p>
+    </section>
+
+    <section id="availability">
+      <h2>9. Availability, Changes &amp; Enforcement</h2>
+      <p>We continuously evolve Pi Rank's features, security controls, and problem banks and may modify or discontinue any component at any time without liability. We reserve the absolute right to suspend, rate-limit, reset, or permanently terminate any account or IP address that violates these Terms or poses a security or integrity risk.</p>
+    </section>
+
+    <section id="liability">
+      <h2>10. Disclaimers &amp; Limitation of Liability</h2>
+      <p>Pi Rank is provided strictly on an <strong>"as is"</strong> and <strong>"as available"</strong> basis without warranties of any kind, express or implied. To the fullest extent permitted by applicable law, Pi Rank and its maintainers shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, rankings, or academic standing.</p>
+    </section>
+
+    <section id="advertising">
+      <h2>11. Advertising &amp; Third-Party Services</h2>
+      <p>Pi Rank displays advertisements served by third-party networks (including Google AdSense) to keep core coding practice free. Advertisements do not constitute endorsement by Pi Rank. External links or third-party authentication providers (such as Google Sign-In) are governed by their own respective terms and privacy policies.</p>
+    </section>
+
+    <section id="legal-details">
+      <h2>12. Additional Legal Terms</h2>
+      <details class="ap-acc">
+        <summary>Indemnification</summary>
+        <div class="ap-acc-body">
+          <p>You agree to defend, indemnify, and hold harmless Pi Rank and its maintainers from any claims, liabilities, damages, losses, and legal expenses arising out of your breach of these Terms, your misuse of Pi Rank APIs or sandboxes, or any unlawful content you submit.</p>
+        </div>
+      </details>
+      <details class="ap-acc">
+        <summary>Governing Law &amp; Dispute Resolution</summary>
+        <div class="ap-acc-body">
+          <p>These Terms are governed by the laws of India, without regard to conflict-of-law principles, except where mandatory local consumer or data-protection laws apply. Before initiating formal proceedings, any dispute must first be submitted in good faith to <code>pirank.online@gmail.com</code>.</p>
+        </div>
+      </details>
+      <details class="ap-acc">
+        <summary>Force Majeure</summary>
+        <div class="ap-acc-body">
+          <p>Pi Rank is not liable for any failure or delay caused by events beyond our reasonable control, including cloud/CDN outages, upstream network failures, cyberattacks, natural disasters, or government/regulatory orders.</p>
+        </div>
+      </details>
+      <details class="ap-acc">
+        <summary>Severability, Waiver &amp; Entire Agreement</summary>
+        <div class="ap-acc-body">
+          <p>If any clause of these Terms is held invalid or unenforceable, all remaining clauses remain in full force. No delay or failure to enforce a right constitutes a waiver. Together with the Privacy Policy, these Terms form the complete and exclusive agreement between you and Pi Rank.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="youtube-embeds">
+      <h2>Embedded YouTube Videos &amp; Third-Party Copyright</h2>
+      <p>Certain Pi Rank tutorial pages embed educational programming lectures directly from YouTube using YouTube's official embedded player (<code>www.youtube.com/embed</code>), which may display creator/YouTube advertisements controlled solely by YouTube. Pi Rank does <strong>not</strong> host, download, re-upload, or claim ownership over any embedded video, thumbnail, audio, or creator content. All rights, titles, and trademarks remain the sole property of their respective creators and YouTube.</p>
+      <p>By playing an embedded video on Pi Rank, you agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube Terms of Service</a> and acknowledge the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>. Every embedded lecture displays explicit attribution (<strong>Source:</strong> creator/channel name) with a direct link to the original video on YouTube.</p>
+      <p>If you are a copyright owner or creator and would like your embedded video removed or updated on Pi Rank, please contact <code>pirank.online@gmail.com</code> with the topic name and video URL, and we will promptly remove the embed.</p>
+    </section>
+
+    <section id="contact">
+      <h2>13. Updates &amp; Contact</h2>
+      <p>We may revise these Terms at any time and will update the "Updated" date above. Continued use of Pi Rank after updates constitutes acceptance of the revised Terms. For legal, security, or responsible-disclosure inquiries, contact <code>pirank.online@gmail.com</code>.</p>
+    </section>
+  </main>
+
+  <footer class="ap-footer">
+    <div class="ap-footer-inner">
+      <nav class="ap-footer-links" aria-label="Footer navigation">
+        <a href="/privacy">Privacy Policy</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="/contact">Contact</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="/terms">Terms</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="/about">About Us</a>
+      </nav>
+      <span>Copyright &copy; 2026 Pi Rank (pirank.online). All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("legal-theme-btn");
+      if (!btn) return;
+      var folding = false;
+      function setTheme(next) {
+        if (next === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          try { localStorage.setItem("pyrank_theme", "dark"); } catch (_) {}
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          try { localStorage.setItem("pyrank_theme", "light"); } catch (_) {}
+        }
+      }
+      btn.addEventListener("click", function (ev) {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        var next = cur === "dark" ? "light" : "dark";
+        if (folding || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+          if (!folding) setTheme(next);
+          return;
+        }
+        folding = true;
+        var rect = btn.getBoundingClientRect();
+        var ox = ev && ev.clientX ? ev.clientX : rect.left + rect.width / 2;
+        var oy = ev && ev.clientY ? ev.clientY : rect.top + rect.height / 2;
+        var maxR = Math.hypot(Math.max(ox, window.innerWidth - ox), Math.max(oy, window.innerHeight - oy));
+        var diam = Math.ceil(maxR * 2.1);
+        var oldR = document.getElementById("pr-theme-ripple");
+        if (oldR) oldR.remove();
+        var r = document.createElement("div");
+        r.id = "pr-theme-ripple";
+        r.setAttribute("aria-hidden", "true");
+        r.style.cssText = [
+          "position:fixed",
+          "left:" + ox + "px",
+          "top:" + oy + "px",
+          "width:" + diam + "px",
+          "height:" + diam + "px",
+          "border-radius:50%",
+          "z-index:2147483000",
+          "pointer-events:none",
+          "background:" + (next === "dark" ? "#050508" : "#fbfbfd"),
+          "opacity:1",
+          "transform:translate3d(-50%,-50%,0) scale(0)",
+          "will-change:transform,opacity",
+          "backface-visibility:hidden",
+          "transition:transform 860ms cubic-bezier(0.22,1,0.36,1),opacity 440ms cubic-bezier(0.22,1,0.36,1)"
+        ].join(";");
+        document.body.appendChild(r);
+        r.getBoundingClientRect();
+        requestAnimationFrame(function () {
+          r.style.transform = "translate3d(-50%,-50%,0) scale(1)";
+        });
+        setTimeout(function () {
+          setTheme(next);
+          r.style.opacity = "0";
+          setTimeout(function () { r.remove(); folding = false; }, 460);
+        }, 430);
+      });
+    })();
+  </script>
+</body>
+</html>

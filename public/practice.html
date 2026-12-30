@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="index, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beginner Programming Practice Platform — Pi Rank</title>
+  <meta name="description" content="Practice programming for beginners right in your browser with live test-case grading, daily streaks, tutorials, and 1v1 coding duels on Pi Rank." />
+  <link rel="canonical" href="https://pirank.online/practice" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pi Rank" />
+  <meta property="og:title" content="Beginner Programming Practice Platform — Pi Rank" />
+  <meta property="og:description" content="Practice programming for beginners right in your browser with live test-case grading, daily streaks, tutorials, and 1v1 coding duels on Pi Rank." />
+  <meta property="og:url" content="https://pirank.online/practice" />
+  <meta property="og:image" content="https://pirank.online/pirank-og-4k.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Beginner Programming Practice Platform — Pi Rank" />
+  <meta name="twitter:description" content="Practice programming for beginners right in your browser with live test-case grading, daily streaks, tutorials, and 1v1 coding duels on Pi Rank." />
+  <meta name="twitter:image" content="https://pirank.online/pirank-og-4k.jpg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script>try{var _t=localStorage.getItem("pyrank_theme");if(_t==="dark"||(!_t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.setAttribute("data-theme","dark");document.documentElement.style.colorScheme="dark";}else{document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";}}catch(_){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Pi Rank",
+    "url": "https://pirank.online/practice",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "description": "Practice programming for beginners right in your browser with live test-case grading, daily streaks, tutorials, and 1v1 coding duels on Pi Rank.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#fbfbfd; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:rgba(15,23,42,.1); --accent:#4338ca; --accent2:#38bdf8; }
+    html[data-theme="dark"] { --bg:#07070b; --card:#111118; --ink:#f5f5f7; --muted:#94a3b8; --line:rgba(255,255,255,.12); --accent:#6366f1; --accent2:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
+    .nav { max-width:980px; margin:0 auto; padding:20px 22px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink); font-weight:700; font-size:18px; letter-spacing:-0.02em; }
+    .brand svg { width:26px; height:30px; }
+    .nav-links { display:flex; align-items:center; gap:14px; font-size:14px; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-weight:500; }
+    .nav-links a.cta { background:var(--accent); color:#fff; padding:8px 16px; border-radius:999px; font-weight:600; }
+    .wrap { max-width:920px; margin:0 auto; padding:42px 22px 64px; }
+    .eyebrow { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+    h1 { margin:0 0 16px; font-size:clamp(34px,5.6vw,54px); line-height:1.08; letter-spacing:-0.035em; }
+    .grad { background:linear-gradient(125deg, var(--ink) 0%, #4338ca 55%, #38bdf8 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    html[data-theme="dark"] .grad { background:linear-gradient(125deg, #ffffff 0%, #93c5fd 55%, #38bdf8 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    .lead { margin:0 0 28px; font-size:18px; line-height:1.6; color:var(--muted); max-width:680px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:44px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 22px; border-radius:12px; text-decoration:none; font-weight:600; font-size:15px; border:1px solid var(--line); }
+    .btn-primary { background:var(--accent); color:#fff; border-color:transparent; }
+    .btn-secondary { background:var(--card); color:var(--ink); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; margin-bottom:36px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; }
+    .card h3 { margin:0 0 8px; font-size:17px; letter-spacing:-0.015em; }
+    .card p { margin:0; color:var(--muted); font-size:14.5px; line-height:1.6; }
+    .article { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px; margin-bottom:28px; }
+    .article h2 { margin:0 0 12px; font-size:22px; letter-spacing:-0.02em; }
+    .article p, .article li { color:var(--muted); font-size:15px; line-height:1.7; }
+    .nl-box { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px; }
+    .nl-box h2 { margin:0 0 6px; font-size:20px; }
+    .nl-box p { margin:0 0 16px; color:var(--muted); font-size:14px; }
+    .nl-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .nl-row input[type="email"] { flex:1 1 240px; height:42px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-size:14px; outline:none; }
+    .nl-row button { height:42px; padding:0 20px; border-radius:10px; border:none; background:var(--accent); color:#fff; font-weight:600; font-size:14px; cursor:pointer; }
+    .nl-consent { display:flex; align-items:flex-start; gap:8px; margin-top:10px; font-size:12.5px; color:var(--muted); line-height:1.45; }
+    .nl-msg { margin-top:10px; font-size:13px; font-weight:500; }
+    .foot { max-width:920px; margin:0 auto; padding:24px 22px 44px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px; font-size:13px; color:var(--muted); }
+    .foot a { color:var(--muted); text-decoration:none; }
+    @media (max-width:640px) { .nav-links a:not(.cta) { display:none; } }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7677527708022650"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/">
+      <svg viewBox="18 11 33 42" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="seoHeroG" x1="18" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1d1d1f"/><stop offset="55%" stop-color="#4338ca"/><stop offset="100%" stop-color="#38bdf8"/>
+          </linearGradient>
+        </defs>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M20 50V17.5C20 14.4624 22.4624 12 25.5 12H35.5C43.5081 12 49 17.0442 49 24.5C49 31.9558 43.5081 37 35.5 37H27.5V50C27.5 51.1046 26.6046 52 25.5 52H22C20.8954 52 20 51.1046 20 50ZM27.5 19.5V29.5H35C38.866 29.5 41.5 27.4101 41.5 24.5C41.5 21.5899 38.866 19.5 35 19.5H27.5Z" fill="url(#seoHeroG)"/>
+      </svg>
+      <span>Pi Rank</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/practice">Practice</a>
+      <a href="/ide">Coding IDE</a>
+      <a href="/duels">1v1 Duels</a>
+      <a class="cta" href="/signup">Start Coding Free</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <span class="eyebrow">BEGINNER PROGRAMMING PRACTICE</span>
+    <h1>Practice Programming. <span class="grad">Code with clarity.</span></h1>
+    <p class="lead">Stop wrestling with local setup or intimidating hard problems. Write, run, and get graded live on beginner-friendly programming challenges built for daily progress.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/signup">Start Coding Free &rarr;</a>
+      <a class="btn btn-secondary" href="/problems">Explore Problems</a>
+    </div>
+
+    <section class="grid"><div class="card"><h3>Write. Run. Get graded live.</h3><p>Solve structured programming problems with instant test-case feedback right inside your browser.</p></div><div class="card"><h3>Show up daily. Own your Streak.</h3><p>Build real coding habits with daily streaks, leaderboards, and shareable achievement badges.</p></div><div class="card"><h3>Zero Setup Required</h3><p>No installs, no virtual environments. Works identically on laptops, tablets, and mobile browsers.</p></div></section>
+    <section class="article"><h2>Why beginners stick with Pi Rank</h2><p>Learning programming sticks when you write real code every day. Pi Rank combines step-by-step tutorials, bite-sized practice problems, mock assessments, and friendly 1v1 duels in one calm, fast workspace.</p><ul><li>Start from variables, loops, and functions and progress at your own pace</li><li>Check every submission against hidden test cases immediately</li><li>Learn alongside friends with private chats and live coding challenges</li></ul></section>
+
+    <section class="nl-box" aria-labelledby="nl-heading">
+      <h2 id="nl-heading">Get programming tips &amp; weekly challenges</h2>
+      <p>Zero spam. Double opt-in via Brevo. Unsubscribe anytime in one click.</p>
+      <form id="seo-nl-form">
+        <div class="nl-row">
+          <input type="email" id="seo-nl-email" placeholder="you@example.com" required autocomplete="email" />
+          <button type="submit" id="seo-nl-btn">Subscribe</button>
+        </div>
+        <label class="nl-consent">
+          <input type="checkbox" id="seo-nl-consent" required />
+          <span>I agree to receive weekly programming tips and beginner challenges from Pi Rank. I can unsubscribe anytime.</span>
+        </label>
+        <div id="seo-nl-msg" class="nl-msg" role="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot" style="flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;">
+    <nav aria-label="Footer navigation" style="display:inline-flex;gap:6px 12px;flex-wrap:wrap;align-items:center;justify-content:center;">
+      <a href="/privacy">Privacy Policy</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/contact">Contact</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/terms">Terms</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/about">About Us</a>
+    </nav>
+    <span>&copy; 2026 Pi Rank &middot; Code with clarity.</span>
+  </footer>
+
+  <script>
+    (function(){
+      var form = document.getElementById("seo-nl-form");
+      if (!form) return;
+      form.addEventListener("submit", async function(e){
+        e.preventDefault();
+        var msg = document.getElementById("seo-nl-msg");
+        var btn = document.getElementById("seo-nl-btn");
+        var email = (document.getElementById("seo-nl-email").value || "").trim();
+        var consent = !!document.getElementById("seo-nl-consent").checked;
+        btn.disabled = true; btn.textContent = "Sending..."; msg.textContent = "";
+        try {
+          var r = await fetch("/api/newsletter/subscribe", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-PyRank-CSRF": "1" },
+            body: JSON.stringify({ email: email, consent: consent })
+          });
+          var d = await r.json().catch(function(){ return {}; });
+          if (r.ok) {
+            msg.style.color = "#059669";
+            msg.textContent = d.message || "Check your inbox to confirm your subscription.";
+            form.reset();
+          } else {
+            msg.style.color = "#dc2626";
+            msg.textContent = d.error || "Something went wrong. Please try again.";
+          }
+        } catch (err) {
+          msg.style.color = "#dc2626";
+          msg.textContent = "Network error. Please try again.";
+        } finally {
+          btn.disabled = false; btn.textContent = "Subscribe";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

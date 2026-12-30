@@ -1,0 +1,521 @@
+/* 0. Ultra-Fast Seasonal Sky-Blue (Light) & Navy-Blue (Dark) Background (Zero multi-gradient scroll repaint) */
+:root {
+  --bg-grad: #edf3fb;
+  --nav-grad: #e4eef9;
+  --surface-low: #e1ecf8;
+  --surface-mid: #d3e2f5;
+}
+html[data-theme="dark"] {
+  --bg-grad: #060b18;
+  --card-grad: #0d1424;
+  --nav-grad: #0b1222;
+  --surface: #0d1424;
+  --surface-low: #131d33;
+  --surface-mid: #1a2744;
+}
+body {
+  background: var(--bg-grad) !important;
+}
+
+/* 1. Interesting Countdown Pill (No yellow dot — crisp 4-point sparkle + tabular segmented clock + subtle glass sheen) */
+.ny27-nav-pill {
+  position: relative;
+  height: 30px;
+  padding: 0 4px;
+  border-radius: 0;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ink);
+  font-family: 'SF Mono', 'JetBrains Mono', 'Cascadia Code', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+@keyframes ny27Sheen {
+  0%, 72% { transform: translateX(-130%); }
+  100%    { transform: translateX(130%); }
+}
+.ny27-nav-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(139, 92, 246, 0.48);
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.18);
+}
+.ny27-nav-pill:active { transform: scale(0.97); }
+.ny27-pill-ico {
+  width: 13px;
+  height: 13px;
+  color: #7c3aed;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .ny27-pill-ico { color: #38bdf8; }
+@keyframes ny27SparkSpin {
+  0%   { transform: rotate(0deg) scale(0.95); }
+  100% { transform: rotate(45deg) scale(1.08); }
+}
+.ny27-pill-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1;
+}
+.ny27-pill-seg {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+}
+.ny27-pill-seg b { font-weight: 800; font-size: 13px; letter-spacing: -0.025em; color: var(--ink); }
+.ny27-pill-seg em { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--muted); }
+.ny27-pill-live {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #6d28d9;
+}
+[data-theme="dark"] .ny27-pill-live { color: #7dd3fc; }
+
+/* 2. FULL UI THEME TRANSFORMATION AFTER 12:00 AM (Light + Dark parity) */
+body.ny2027-after-midnight {
+  --bg-grad: #fcfbf8;
+  --nav-grad: #f6f4ee;
+  --surface-low: #f5f2ea;
+  --surface-mid: #ebe6da;
+  --hairline: rgba(99, 102, 241, 0.14);
+}
+[data-theme="dark"] body.ny2027-after-midnight,
+html[data-theme="dark"] body.ny2027-after-midnight {
+  --bg-grad: #060811;
+  --card-grad: #121521;
+  --nav-grad: #131624;
+  --surface: #121521;
+  --surface-low: #1b1f30;
+  --surface-mid: #252b40;
+  --hairline: rgba(139, 92, 246, 0.18);
+}
+body.ny2027-after-midnight {
+  background: var(--bg-grad) !important;
+}
+
+/* Navbar Surface & Buttons Transformation */
+body.ny2027-after-midnight .topbar {
+  background: rgba(252, 250, 245, 0.78);
+  border-bottom-color: rgba(139, 92, 246, 0.22);
+  box-shadow: 0 2px 16px rgba(217, 119, 6, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+[data-theme="dark"] body.ny2027-after-midnight .topbar {
+  background: rgba(13, 16, 28, 0.78);
+  border-bottom-color: rgba(56, 189, 248, 0.22);
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(56, 189, 248, 0.12);
+}
+body.ny2027-after-midnight .nav-btn {
+  border-radius: 999px;
+  transition: color 0.16s ease, background-color 0.18s var(--ease-smooth), box-shadow 0.18s ease;
+}
+body.ny2027-after-midnight .nav-btn:hover {
+  background: rgba(139, 92, 246, 0.10);
+  color: var(--ink);
+}
+body.ny2027-after-midnight .nav-btn.active {
+  color: var(--ink);
+  background: transparent;
+  box-shadow: none;
+}
+.nav-slide-indicator {
+  background: linear-gradient(90deg, #0891b2, #1d4ed8, #6d28d9, #7e22ce) !important;
+  box-shadow: 0 1px 10px rgba(109, 40, 217, 0.50) !important;
+}
+html[data-theme="dark"] .nav-slide-indicator {
+  background: linear-gradient(90deg, #22d3ee, #3b82f6, #8b5cf6, #a855f7) !important;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.65) !important;
+}
+body.ny2027-after-midnight .theme-toggle-btn,
+body.ny2027-after-midnight .streak-nav-pill,
+body.ny2027-after-midnight .notif-bell-btn,
+body.ny2027-after-midnight .user-pill-btn,
+body.ny2027-after-midnight .ny27-nav-pill {
+  border-color: rgba(139, 92, 246, 0.24);
+}
+[data-theme="dark"] body.ny2027-after-midnight .theme-toggle-btn,
+[data-theme="dark"] body.ny2027-after-midnight .streak-nav-pill,
+[data-theme="dark"] body.ny2027-after-midnight .notif-bell-btn,
+[data-theme="dark"] body.ny2027-after-midnight .user-pill-btn,
+[data-theme="dark"] body.ny2027-after-midnight .ny27-nav-pill {
+  border-color: rgba(56, 189, 248, 0.24);
+}
+body.ny2027-after-midnight .theme-toggle-btn:hover,
+body.ny2027-after-midnight .streak-nav-pill:hover,
+body.ny2027-after-midnight .notif-bell-btn:hover,
+body.ny2027-after-midnight .user-pill-btn:hover {
+  border-color: rgba(139, 92, 246, 0.55);
+  box-shadow: 0 2px 12px rgba(56, 189, 248, 0.18);
+}
+
+/* Logo Transformation (Crisp Champagne Rim + 4-Point Sparkle Crest + 27 Micro Tag) */
+body.ny2027-after-midnight .logo-box {
+  position: relative !important;
+  overflow: visible !important;
+  background: linear-gradient(145deg, #0c1428 0%, #1d4ed8 52%, #7c3aed 100%) !important;
+  box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.65), 0 4px 14px rgba(139, 92, 246, 0.38) !important;
+}
+body.ny2027-after-midnight .logo-box::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.4 7.6L22 11l-7.6 2.4L12 21l-2.4-7.6L2 11l7.6-2.4Z' fill='%2338bdf8' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E");
+  animation: ny27LogoSpark 2.2s ease-in-out infinite alternate;
+}
+body.ny2027-after-midnight .logo-box::after {
+  content: "27";
+  position: absolute;
+  bottom: -4px;
+  right: -6px;
+  padding: 0 3.5px;
+  height: 11px;
+  line-height: 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+  color: #ffffff;
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+@keyframes ny27LogoSpark {
+  0%   { transform: scale(0.82) rotate(0deg); opacity: 0.78; }
+  100% { transform: scale(1.14) rotate(22deg); opacity: 1; }
+}
+
+/* Elevated UI Cards & Buttons subtle 2027 polish */
+body.ny2027-after-midnight .prob-card:hover,
+body.ny2027-after-midnight .mock-card:hover,
+body.ny2027-after-midnight .kpi-box:hover,
+body.ny2027-after-midnight .bdg-earned-card:hover {
+  border-color: rgba(139, 92, 246, 0.42);
+}
+
+/* 3. ALL 4 SIDES FESTIVE LIGHT FRAME (Top, Bottom, Left, Right — clearly visible in Light & Dark, pointer-events: none) */
+.ny27-four-sides {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 62;
+  opacity: 1;
+  transition: opacity 0.7s var(--ease-smooth);
+}
+.ny27-edge {
+  position: absolute;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  pointer-events: none;
+}
+.ny27-edge-top {
+  top: var(--ny27-top, 0px);
+  left: 0;
+  right: 0;
+  height: 24px;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  border-top: 2px solid rgba(109, 40, 217, 0.78);
+  background: linear-gradient(180deg, rgba(109, 40, 217, 0.14), rgba(29, 78, 216, 0.04) 52%, transparent);
+  padding: 0 28px;
+}
+html[data-theme="dark"] .ny27-edge-top {
+  border-top-color: rgba(168, 85, 247, 0.72);
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.14), transparent);
+}
+.ny27-mini-cake {
+  position: relative;
+  margin-top: 3px;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+}
+
+/* Actual hanging teardrop fairy-light bulb with socket cap + bright inner highlight */
+.ny27-bulb {
+  position: relative;
+  margin-top: 4px;
+  width: 7px;
+  height: 11px;
+  border-radius: 42% 42% 52% 52% / 30% 30% 70% 70%;
+  flex-shrink: 0;
+  animation: ny27BulbGlow 3.6s ease-in-out var(--bd, 0s) infinite alternate;
+}
+.ny27-bulb::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 4px;
+  border-radius: 1.5px 1.5px 0 0;
+  background: #334155;
+}
+html[data-theme="dark"] .ny27-bulb::before {
+  background: #64748b;
+}
+.ny27-bulb::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 1.5px;
+  width: 2px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+}
+.ny27-bulb.cyan   { background: #0891b2; box-shadow: 0 0 4px 1px rgba(8, 145, 178, 0.72); }
+.ny27-bulb.blue   { background: #1d4ed8; box-shadow: 0 0 4px 1px rgba(29, 78, 216, 0.72); }
+.ny27-bulb.violet { background: #6d28d9; box-shadow: 0 0 4px 1px rgba(109, 40, 217, 0.75); }
+.ny27-bulb.purple { background: #7e22ce; box-shadow: 0 0 4px 1px rgba(126, 34, 206, 0.75); }
+html[data-theme="dark"] .ny27-bulb.cyan   { background: #22d3ee; box-shadow: 0 0 5px 1px rgba(34, 211, 238, 0.88); }
+html[data-theme="dark"] .ny27-bulb.blue   { background: #3b82f6; box-shadow: 0 0 5px 1px rgba(59, 130, 246, 0.88); }
+html[data-theme="dark"] .ny27-bulb.violet { background: #8b5cf6; box-shadow: 0 0 5px 1px rgba(139, 92, 246, 0.88); }
+html[data-theme="dark"] .ny27-bulb.purple { background: #a855f7; box-shadow: 0 0 5px 1px rgba(168, 85, 247, 0.88); }
+@keyframes ny27BulbGlow {
+  0%   { opacity: 0.58; }
+  100% { opacity: 1; }
+}
+
+/* Subtle Ambient Corner Glow + Illuminated Trees */
+.ny27-app-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-smooth);
+}
+body.ny2027-after-midnight .ny27-app-decor { display: none; }
+.ny27-app-decor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(620px 180px at 14% 0%, rgba(34, 211, 238, 0.09), transparent 70%),
+    radial-gradient(620px 180px at 86% 0%, rgba(0, 113, 227, 0.06), transparent 70%),
+    radial-gradient(520px 160px at 50% 100%, rgba(139, 92, 246, 0.07), transparent 70%);
+}
+[data-theme="dark"] .ny27-app-decor::before {
+  background:
+    radial-gradient(680px 220px at 14% 0%, rgba(56, 189, 248, 0.12), transparent 70%),
+    radial-gradient(680px 220px at 86% 0%, rgba(41, 151, 255, 0.10), transparent 70%),
+    radial-gradient(560px 180px at 50% 100%, rgba(168, 85, 247, 0.09), transparent 70%);
+}
+.ny27-corner-trees {
+  position: fixed;
+  left: 18px;
+  bottom: 14px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  opacity: 0.52;
+  pointer-events: none;
+}
+[data-theme="dark"] .ny27-corner-trees { opacity: 0.68; }
+.ny27-corner-trees svg { width: 26px; height: 32px; }
+.ny27-corner-trees svg.sm { width: 19px; height: 24px; }
+
+/* 4. Clean 2027 Celebration Strip on Problems View */
+.ny27-env-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: var(--card-grad);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-sm);
+  animation: modalPop 0.34s var(--ease-spring) both;
+}
+.ny27-env-bar.hidden { display: none !important; }
+.ny27-env-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.ny27-env-scene { display: flex; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+.ny27-tree-svg { width: 32px; height: 38px; }
+.ny27-cake-svg { width: 44px; height: 40px; }
+.ny27-twinkle { animation: ny27BulbGlow 1.8s ease-in-out infinite alternate; }
+.ny27-twinkle.d2 { animation-delay: 0.5s; }
+.ny27-twinkle.d3 { animation-delay: 1s; }
+.ny27-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: ny27Flame 0.7s ease-in-out infinite alternate; }
+.ny27-flame.d2 { animation-delay: 0.22s; }
+.ny27-flame.d3 { animation-delay: 0.44s; }
+@keyframes ny27Flame {
+  0%   { transform: scale(0.92, 0.94) rotate(-2.5deg); opacity: 0.86; }
+  100% { transform: scale(1.06, 1.1) rotate(2.5deg); opacity: 1; }
+}
+.ny27-env-title { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1.3; }
+.ny27-env-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.ny27-env-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ny27-env-close {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--hairline); background: transparent; color: var(--muted);
+  font-size: 16px; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.ny27-env-close:hover { background: var(--surface-low); color: var(--ink); }
+
+/* 5. New Year 2027 Hub Modal (matches .modal-card tokens) */
+.ny27-hub-card { max-width: 480px !important; text-align: left; }
+.ny27-hub-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.ny27-hub-kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); text-transform: uppercase; }
+.ny27-hub-title { margin: 2px 0 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.ny27-cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+.ny27-cd-box {
+  background: var(--surface-low);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 10px 6px;
+  text-align: center;
+}
+.ny27-cd-box span {
+  display: block; font-size: 22px; font-weight: 700; letter-spacing: -0.025em;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.ny27-cd-box small { font-size: 10.5px; font-weight: 500; color: var(--muted); }
+.ny27-hub-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.ny27-hub-sec { padding-top: 12px; border-top: 1px solid var(--hairline); margin-top: 12px; }
+.ny27-hub-sec-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px;
+}
+.ny27-badges-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ny27-badge-tile {
+  border-radius: 12px; padding: 10px 8px; text-align: center; cursor: pointer;
+  background: var(--surface-low); border: 1px solid var(--hairline); color: var(--ink);
+  font-family: inherit;
+  transition: transform 0.18s var(--ease-spring), border-color 0.16s ease, background-color 0.16s ease;
+}
+.ny27-badge-tile:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--surface-mid); }
+.ny27-badge-ico { width: 46px; height: 46px; margin: 0 auto 6px; }
+.ny27-badge-name { font-size: 11.5px; font-weight: 600; line-height: 1.25; }
+.ny27-badge-st { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+.ny27-gifts-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.ny27-gift-tile {
+  position: relative; height: 44px; border-radius: 10px;
+  background: var(--surface-low); border: 1px solid var(--hairline);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.16s var(--ease-spring), border-color 0.16s ease;
+}
+.ny27-gift-tile.locked { opacity: 0.36; filter: grayscale(0.9); }
+.ny27-gift-tile.owned { border-color: rgba(139, 92, 246, 0.42); }
+.ny27-gift-tile.owned:hover { transform: translateY(-2px); }
+.ny27-gift-svg { width: 24px; height: 24px; }
+.ny27-gift-qty {
+  position: absolute; bottom: -2px; right: -2px; min-width: 14px; height: 14px;
+  padding: 0 3px; border-radius: 999px; background: var(--primary); color: var(--surface);
+  font-size: 9px; font-weight: 700; line-height: 14px; text-align: center;
+}
+
+/* 6. Fireworks Canvas + Glowing Light Candles Banner + Final 5s Countdown */
+.ny27-fireworks-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 95; }
+.ny27-lantern-stage { position: fixed; left: 0; right: 0; top: 56px; height: 146px; pointer-events: none; z-index: 96; overflow: hidden; }
+.ny27-lantern-group {
+  position: absolute; top: 4px; left: 50%; margin-left: -290px;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 10px 24px rgba(15, 23, 42, 0.25));
+  animation: ny27LanternDrift 11.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes ny27LanternDrift {
+  0%   { transform: translateX(-62vw) translateY(18px) scale(0.9); opacity: 0; }
+  12%  { opacity: 1; }
+  50%  { transform: translateX(0) translateY(-5px) scale(1); opacity: 1; }
+  86%  { opacity: 1; }
+  100% { transform: translateX(62vw) translateY(-14px) scale(0.95); opacity: 0; }
+}
+.ny27-lantern-bob { animation: ny27Bob 2.2s ease-in-out infinite alternate; }
+.ny27-lantern-bob.d2 { animation-delay: 0.4s; }
+.ny27-lantern-bob.d3 { animation-delay: 0.8s; }
+@keyframes ny27Bob { 0% { transform: translateY(0); } 100% { transform: translateY(-5px); } }
+
+.ny27-final-cd {
+  position: fixed; inset: 0; z-index: 97; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.ny27-final-cd.hidden { display: none !important; }
+.ny27-final-num {
+  font-size: clamp(82px, 16vw, 148px); font-weight: 800; letter-spacing: -0.04em;
+  color: #ffffff; font-variant-numeric: tabular-nums;
+  animation: ny27NumPop 0.88s var(--ease-spring);
+}
+.ny27-final-lbl { font-size: 13px; font-weight: 600; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.82); text-transform: uppercase; }
+@keyframes ny27NumPop {
+  0% { transform: scale(1.45); opacity: 0; }
+  35% { transform: scale(0.98); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.ny27-surprise-card { max-width: 396px !important; text-align: center; }
+.ny27-surprise-art {
+  width: 68px; height: 68px; margin: 4px auto 12px; border-radius: 18px;
+  background: var(--surface-low); border: 1px solid var(--hairline);
+  display: flex; align-items: center; justify-content: center;
+}
+.ny27-surprise-art svg { width: 44px; height: 44px; }
+.ny27-surprise-title { margin: 4px 0 6px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.ny27-surprise-desc { margin: 0 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.ny27-surprise-actions { display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* Mobile GPU Performance Law */
+@media (max-width: 768px) {
+  .ny27-nav-pill { padding: 0 8px; font-size: 11px; height: 28px; }
+  .ny27-corner-trees { display: none; }
+  .ny27-edge-top { top: var(--ny27-top, 0px); padding: 0 14px; height: 22px; }
+  .ny27-edge-top > :nth-child(even) { display: none; }
+  .ny27-bulb { width: 6.5px; height: 10px; animation: none !important; box-shadow: none !important; }
+  .ny27-mini-cake { width: 12px; height: 12px; }
+  .ny27-final-cd { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(0, 0, 0, 0.72); }
+  .ny27-badges-row { grid-template-columns: 1fr; }
+  .ny27-gifts-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny27-nav-pill::after, .ny27-pill-ico, .ny27-bulb, .ny27-twinkle, .ny27-flame, .ny27-lantern-group, .ny27-lantern-bob, .logo-box::before { animation: none !important; }
+}
+
+/* 7. Button-Click Micro Sparkle Burst (Cyan · Blue · Violet · Purple) */
+.ny27-click-spark {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 98;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  transform: translate(-50%, -50%) scale(0.3);
+  animation: ny27ClickSpark 440ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes ny27ClickSpark {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.45) rotate(0deg); }
+  55%  { opacity: 0.95; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1.15) rotate(var(--sr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny27-click-spark { display: none !important; }
+}

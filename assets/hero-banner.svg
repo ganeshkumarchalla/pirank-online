@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-label="Pi Rank Animated Hero Banner">
+  <defs>
+    <linearGradient id="bgDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05060b"/>
+      <stop offset="50%" stop-color="#0a0d16"/>
+      <stop offset="100%" stop-color="#05080f"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="18%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#2997ff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#2997ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="84%" cy="78%" r="52%">
+      <stop offset="0%" stop-color="#30d158" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#30d158" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPurple" cx="62%" cy="15%" r="45%">
+      <stop offset="0%" stop-color="#bf5af2" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#bf5af2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wordmarkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#64d2ff"/>
+      <stop offset="75%" stop-color="#30d158"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="glassBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#64d2ff" stop-opacity="0.28"/>
+    </linearGradient>
+    <style>
+      .sym {
+        font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+        font-weight: 700;
+        fill: rgba(245, 245, 247, 0.24);
+      }
+      .sym-cyan { fill: rgba(100, 210, 255, 0.32); }
+      .sym-green { fill: rgba(48, 209, 88, 0.28); }
+      .f1 { animation: floatA 9s ease-in-out infinite alternate; }
+      .f2 { animation: floatB 11s ease-in-out infinite alternate; }
+      .f3 { animation: floatC 13s ease-in-out infinite alternate; }
+      .pulse { animation: livePulse 2.2s ease-in-out infinite; }
+      .cardIn { animation: fadeSlide 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+      .scanline { animation: scanMove 6s linear infinite; }
+      @keyframes floatA {
+        0% { transform: translate(0px, 0px) rotate(-2deg); opacity: 0.65; }
+        100% { transform: translate(10px, -12px) rotate(2deg); opacity: 1; }
+      }
+      @keyframes floatB {
+        0% { transform: translate(0px, 0px) rotate(2deg); opacity: 0.6; }
+        100% { transform: translate(-12px, 10px) rotate(-2deg); opacity: 0.95; }
+      }
+      @keyframes floatC {
+        0% { transform: translate(0px, 0px); opacity: 0.55; }
+        100% { transform: translate(8px, 12px); opacity: 0.92; }
+      }
+      @keyframes livePulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(1.25); }
+      }
+      @keyframes fadeSlide {
+        0% { opacity: 0; transform: translateY(10px); }
+        100% { opacity: 1; transform: translateY(0px); }
+      }
+      @keyframes scanMove {
+        0% { transform: translateX(-220px); opacity: 0; }
+        25% { opacity: 0.55; }
+        75% { opacity: 0.55; }
+        100% { transform: translateX(620px); opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="960" height="320" rx="26" fill="url(#bgDark)"/>
+  <rect width="960" height="320" rx="26" fill="url(#glowBlue)"/>
+  <rect width="960" height="320" rx="26" fill="url(#glowGreen)"/>
+  <rect width="960" height="320" rx="26" fill="url(#glowPurple)"/>
+
+  <!-- Floating Coding Symbols -->
+  <text x="58" y="64" font-size="34" class="sym sym-cyan f1">{ }</text>
+  <text x="195" y="48" font-size="22" class="sym f2">&lt;/&gt;</text>
+  <text x="740" y="54" font-size="18" class="sym sym-green f3">def solve():</text>
+  <text x="845" y="96" font-size="22" class="sym sym-cyan f1">=&gt;</text>
+  <text x="64" y="165" font-size="28" class="sym f3">&gt;&gt;&gt;</text>
+  <text x="115" y="270" font-size="20" class="sym sym-green f2">return True</text>
+  <text x="780" y="205" font-size="30" class="sym sym-cyan f2">!=</text>
+  <text x="815" y="275" font-size="18" class="sym f1">yield next</text>
+  <text x="270" y="290" font-size="20" class="sym f3">0x7F</text>
+  <text x="640" y="292" font-size="18" class="sym sym-green f1">[x for x in n]</text>
+
+  <!-- Central Frosted Glass Card -->
+  <g class="cardIn">
+    <rect x="190" y="52" width="580" height="216" rx="24" fill="rgba(255,255,255,0.06)" stroke="url(#glassBorder)" stroke-width="1.25"/>
+    <!-- Animated shimmer beam -->
+    <clipPath id="cardClip">
+      <rect x="190" y="52" width="580" height="216" rx="24"/>
+    </clipPath>
+    <g clip-path="url(#cardClip)">
+      <rect x="190" y="52" width="120" height="216" fill="rgba(255,255,255,0.04)" transform="skewX(-20)" class="scanline"/>
+    </g>
+
+    <!-- Live Pill -->
+    <rect x="336" y="76" width="288" height="28" rx="14" fill="rgba(48,209,88,0.12)" stroke="rgba(48,209,88,0.38)" stroke-width="1"/>
+    <circle cx="355" cy="90" r="4.5" fill="#30d158" class="pulse"/>
+    <text x="368" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#a7f3d0" letter-spacing="0.6">LIVE · 500-PROBLEM PYTHON ARENA</text>
+
+    <!-- Main Wordmark -->
+    <text x="480" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="64" font-weight="800" letter-spacing="-2" fill="url(#wordmarkGrad)">Pi Rank</text>
+
+    <!-- Tagline -->
+    <text x="480" y="198" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="400" fill="#d1d1d6">Master Python, one problem at a time.</text>
+
+    <!-- Feature Chips -->
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#e5e5ea">
+      <rect x="234" y="220" width="112" height="26" rx="13" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)"/>
+      <text x="290" y="237" text-anchor="middle">10 Topics · +10/Day</text>
+
+      <rect x="358" y="220" width="108" height="26" rx="13" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)"/>
+      <text x="412" y="237" text-anchor="middle">168 Interactive MCQs</text>
+
+      <rect x="478" y="220" width="116" height="26" rx="13" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)"/>
+      <text x="536" y="237" text-anchor="middle">26 W3-Style Guides</text>
+
+      <rect x="606" y="220" width="120" height="26" rx="13" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)"/>
+      <text x="666" y="237" text-anchor="middle">12 Timed Mock Exams</text>
+    </g>
+  </g>
+</svg>

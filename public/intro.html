@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pi Rank — Cinematic Commercial</title>
+<meta name="description" content="Introducing Pi Rank — 230+ Python challenges, browser IDE, timed mocks, 1v1 duels, encrypted chat, and verified LinkedIn credentials." />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<style>
+  :root {
+    --bg: #000000;
+    --ink: #f5f5f7;
+    --muted: #8e8e93;
+    --sf: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --grad-hero: linear-gradient(125deg, #ffffff 0%, #f5f5f7 22%, #fbbf24 50%, #ec4899 76%, #8b5cf6 100%);
+    --grad-gold: linear-gradient(135deg, #fef3c7 0%, #fbbf24 45%, #ea580c 100%);
+    --grad-cyan: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 48%, #6366f1 100%);
+    --grad-emerald: linear-gradient(135deg, #d1fae5 0%, #34d399 48%, #059669 100%);
+    --grad-titanium: linear-gradient(135deg, #ffffff 0%, #d4d4d8 45%, #71717a 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #000000; color: var(--ink);
+    font-family: var(--sf); -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  /* Anamorphic Cinema Letterbox Bars */
+  .cinema-bar {
+    position: fixed; left: 0; right: 0; height: 6.5vh;
+    background: #000000; z-index: 15; pointer-events: none;
+    transition: height 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cinema-bar.top { top: 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .cinema-bar.bottom { bottom: 0; border-top: 1px solid rgba(255,255,255,0.06); }
+
+  /* Volumetric Studio Lighting & Bokeh Canvas */
+  #fx-canvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 1; pointer-events: none;
+  }
+  .vignette {
+    position: fixed; inset: 0; z-index: 3; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 48%, rgba(0,0,0,0.78) 100%);
+  }
+
+  /* Main Full-Screen Stage */
+  .stage {
+    position: relative; z-index: 2;
+    width: 100vw; height: 100vh;
+    perspective: 2000px; overflow: hidden;
+  }
+  .scene {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 7.5vh 4vw 10vh;
+    text-align: center;
+    opacity: 0; pointer-events: none;
+    transform: scale(1.08) translate3d(0, 26px, -60px);
+    filter: brightness(0.85);
+    transition:
+      opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .scene.active {
+    opacity: 1; pointer-events: auto;
+    transform: scale(1) translate3d(0, 0, 0);
+    filter: brightness(1);
+  }
+  .scene.exit {
+    opacity: 0;
+    transform: scale(0.92) translate3d(0, -24px, 40px);
+    filter: brightness(1.08);
+  }
+
+  /* Full-Bleed Parallax Background Visual */
+  .bg-visual {
+    position: absolute; inset: 6.5vh 0; z-index: -1; overflow: hidden;
+    opacity: 0.28; filter: blur(2px) saturate(1.15);
+    mask-image: radial-gradient(ellipse 82% 76% at 50% 52%, #000 35%, transparent 92%);
+    -webkit-mask-image: radial-gradient(ellipse 82% 76% at 50% 52%, #000 35%, transparent 92%);
+  }
+  .bg-visual img {
+    width: 100%; height: 100%; object-fit: cover; object-position: top center;
+    transform: scale(1.05);
+    animation: kenBurns 7s ease-in-out infinite alternate;
+  }
+  @keyframes kenBurns {
+    0% { transform: scale(1.04) translate3d(-1.5%, 0%, 0); }
+    100% { transform: scale(1.13) translate3d(1.5%, -2%, 0); }
+  }
+
+  /* Apple / Google Cinema Typography */
+  .kicker {
+    font-size: clamp(11px, 1.15vw, 14px);
+    font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase;
+    color: rgba(255,255,255,0.62); margin-bottom: 12px;
+  }
+  .cine-title {
+    font-size: clamp(40px, 6.8vw, 96px);
+    font-weight: 800; line-height: 0.96; letter-spacing: -0.048em;
+
+    max-width: 1120px;
+    text-rendering: geometricPrecision;
+    filter: drop-shadow(0 6px 28px rgba(0, 0, 0, 0.72));
+  }
+  .g-gold .apple-word { background-image: var(--grad-gold); }
+  .g-cyan .apple-word { background-image: var(--grad-cyan); }
+  .g-emerald .apple-word { background-image: var(--grad-emerald); }
+  .g-titanium .apple-word { background-image: var(--grad-titanium); }
+  @keyframes shimmerGrad {
+    0% { background-position: 0% 35%; }
+    100% { background-position: 100% 65%; }
+  }
+  .cine-sub {
+    margin-top: 14px; font-size: clamp(15px, 1.65vw, 22px);
+    line-height: 1.4; font-weight: 500; letter-spacing: -0.015em;
+    color: #a1a1aa; max-width: 680px;
+  }
+  .cine-sub strong { color: #ffffff; font-weight: 600; }
+
+  /* Apple-Device Commercial Kinetic Typography */
+  .scene .kicker,
+  .scene .cine-sub,
+  .scene .hero-frame,
+  .scene .badges-orbit,
+  .scene .friends-stage,
+  .scene .cta-btn {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .scene.active .kicker { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.06s; }
+  .scene.active .cine-sub { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.38s; }
+  .scene.active .hero-frame,
+  .scene.active .badges-orbit,
+  .scene.active .friends-stage { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.48s; }
+  .scene.active .cta-btn { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.56s; }
+
+  .apple-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+  .apple-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(105%) scale(0.94);
+    letter-spacing: 0.02em;
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.88s cubic-bezier(0.16, 1, 0.3, 1),
+      letter-spacing 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    background-image: var(--grad-hero);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmerGrad 5s ease-in-out infinite alternate;
+  }
+  .scene.active .apple-word {
+    opacity: 1;
+    transform: translateY(0%) scale(1);
+    letter-spacing: -0.048em;
+  }
+
+  /* Hero Floating Titanium Display */
+  .hero-frame {
+    margin-top: 24px;
+    width: min(860px, 90vw);
+    border-radius: 24px; padding: 7px;
+    background: linear-gradient(140deg, #71717a 0%, #18181b 35%, #52525b 72%, #09090b 100%);
+    box-shadow:
+      0 40px 110px rgba(0, 0, 0, 0.95),
+      0 0 0 1px rgba(255, 255, 255, 0.2),
+      0 0 80px rgba(245, 158, 11, 0.2),
+      inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    position: relative; overflow: hidden;
+    animation: cameraDolly 6s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  }
+  @keyframes cameraDolly {
+    0% { transform: rotateX(7deg) rotateY(-7deg) scale(0.97) translateY(8px); }
+    100% { transform: rotateX(1deg) rotateY(6deg) scale(1.02) translateY(-6px); }
+  }
+  .hero-frame::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(112deg, transparent 28%, rgba(255,255,255,0.16) 49%, transparent 66%);
+    transform: translateX(-110%); animation: lightSweep 3.8s ease-in-out infinite;
+  }
+  @keyframes lightSweep {
+    0% { transform: translateX(-115%); }
+    52%, 100% { transform: translateX(120%); }
+  }
+  .hero-frame img {
+    display: block; width: 100%; max-height: 49vh;
+    object-fit: cover; object-position: top center;
+    border-radius: 18px; background: #050507;
+  }
+
+  /* Floating Badges Spotlight */
+  .badges-orbit {
+    display: flex; gap: 16px; margin-top: 22px; flex-wrap: wrap; justify-content: center;
+  }
+  .badge-pill-3d {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 18px; border-radius: 20px;
+    background: rgba(18, 18, 22, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(24px);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72), 0 0 34px rgba(245, 158, 11, 0.12);
+    text-align: left;
+  }
+  .badge-orb {
+    width: 38px; height: 38px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800;
+    background: linear-gradient(135deg, #fbbf24 0%, #ec4899 60%, #8b5cf6 100%);
+    color: #000;
+  }
+  .badge-meta strong { display: block; font-size: 14px; color: #fff; }
+  .badge-meta span { font-size: 11px; color: #fbbf24; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* Friends & 1v1 Duels Split Cinema */
+  .friends-stage {
+    margin-top: 22px;
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px;
+    width: min(920px, 92vw); align-items: center;
+  }
+  .chat-card {
+    background: rgba(16, 16, 20, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px; padding: 18px; text-align: left;
+    backdrop-filter: blur(24px);
+    box-shadow: 0 28px 70px rgba(0,0,0,0.85);
+  }
+  .chat-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 12px; margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 13px; font-weight: 700; color: #fff;
+  }
+  .enc-tag { font-size: 10.5px; color: #34d399; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .bubble {
+    max-width: 84%; padding: 10px 14px; border-radius: 16px;
+    font-size: 13px; line-height: 1.45; margin-bottom: 9px;
+  }
+  .bubble.in { background: rgba(255,255,255,0.08); color: #e4e4e7; border-bottom-left-radius: 4px; }
+  .bubble.out {
+    margin-left: auto; color: #ffffff; border-bottom-right-radius: 4px;
+    background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+  }
+  .duel-pill {
+    margin-top: 10px; padding: 10px 14px; border-radius: 14px;
+    background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12.5px; font-weight: 700; color: #fbbf24;
+  }
+
+  .cta-btn {
+    margin-top: 26px; display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 36px; border-radius: 999px;
+    background: linear-gradient(90deg, #ffffff 0%, #f4f4f5 100%);
+    color: #000000; font-size: 16px; font-weight: 700; text-decoration: none;
+    box-shadow: 0 20px 60px rgba(255, 255, 255, 0.22);
+    transition: transform 0.2s ease;
+  }
+  .cta-btn:hover { transform: scale(1.04); }
+
+  /* Cinema HUD */
+  .hud {
+    position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+    z-index: 30; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(18, 18, 22, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(22px);
+    max-width: 96vw;
+  }
+  .hud button, .hud a {
+    background: transparent; border: none; color: #e4e4e7;
+    font-family: var(--sf); font-size: 12px; font-weight: 600;
+    padding: 6px 10px; border-radius: 999px; cursor: pointer; text-decoration: none;
+  }
+  .hud button:hover, .hud a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .hud .btn-export { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.36); }
+  .dots { display: flex; gap: 5px; padding: 0 6px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.25); cursor: pointer; transition: all 0.25s ease; }
+  .dot.active { width: 20px; border-radius: 999px; background: #fff; }
+
+  @media (max-width: 760px) {
+    .friends-stage { grid-template-columns: 1fr; }
+    .hero-frame img { max-height: 36vh; }
+  }
+</style>
+</head>
+<body>
+  <div class="cinema-bar top"></div>
+  <div class="cinema-bar bottom"></div>
+  <canvas id="fx-canvas"></canvas>
+  <div class="vignette"></div>
+
+  <main class="stage" id="stage">
+    <!-- 1. Opening Hook -->
+    <section class="scene active" data-dur="3200" data-title="Python. Reimagined." data-sub="Built for speed, mastery, and campus competition." data-img="/promo/04-coding-ide-judge.png">
+      <div class="bg-visual"><img src="/promo/04-coding-ide-judge.png" alt="" /></div>
+      <div class="kicker">PI RANK COMMERCIAL</div>
+      <h1 class="cine-title g-titanium">Python.<br>Reimagined.</h1>
+      <p class="cine-sub">Zero setup. Instant execution. <strong>Built for students who want #1.</strong></p>
+    </section>
+
+    <!-- 2. Real Problems Arena -->
+    <section class="scene" data-dur="4000" data-title="230+ Python Challenges." data-sub="Curated problem arena with instant difficulty &amp; topic filters." data-img="/promo/03-problems-arena.png">
+      <div class="bg-visual"><img src="/promo/03-problems-arena.png" alt="" /></div>
+      <div class="kicker">CURATED ARENA</div>
+      <h1 class="cine-title">230+ Challenges.<br>Zero Friction.</h1>
+      <div class="hero-frame"><img src="/promo/03-problems-arena.png" alt="Pi Rank Problems Arena" /></div>
+    </section>
+
+    <!-- 3. Real Browser IDE & Judge -->
+    <section class="scene" data-dur="4200" data-title="Pro Browser IDE." data-sub="Instant multi-test-case grading right in your browser." data-img="/promo/04-coding-ide-judge.png">
+      <div class="bg-visual"><img src="/promo/04-coding-ide-judge.png" alt="" /></div>
+      <div class="kicker">VS CODE-STYLE IDE</div>
+      <h1 class="cine-title g-gold">Write. Run.<br>All Tests Passed.</h1>
+      <div class="hero-frame"><img src="/promo/04-coding-ide-judge.png" alt="Pi Rank Browser IDE" /></div>
+    </section>
+
+    <!-- 4. Timed Mock Exams -->
+    <section class="scene" data-dur="4000" data-title="Timed Mock Exams." data-sub="280+ pseudocode MCQs &amp; Sem 1 readiness analysis." data-img="/promo/07-mock-exams.png">
+      <div class="bg-visual"><img src="/promo/07-mock-exams.png" alt="" /></div>
+      <div class="kicker">ACE SEM 1 EXAMS</div>
+      <h1 class="cine-title g-cyan">Timed Mocks.<br>Instant Insights.</h1>
+      <div class="hero-frame"><img src="/promo/07-mock-exams.png" alt="Pi Rank Mock Exams" /></div>
+    </section>
+
+    <!-- 5. Official Badges & Streaks -->
+    <section class="scene" data-dur="4500" data-title="20 Verified Badges." data-sub="Daily streaks &amp; 1-click LinkedIn credentials." data-img="/promo/09-results-streaks.png">
+      <div class="bg-visual"><img src="/promo/09-results-streaks.png" alt="" /></div>
+      <div class="kicker">BADGES &amp; STREAKS</div>
+      <h1 class="cine-title g-gold">Earn Your Rank.<br>Verify on LinkedIn.</h1>
+      <div class="badges-orbit">
+        <div class="badge-pill-3d"><div class="badge-orb">&#9733;</div><div class="badge-meta"><span>LEGENDARY</span><strong>Kernel Sovereign</strong></div></div>
+        <div class="badge-pill-3d"><div class="badge-orb">&#128293;</div><div class="badge-meta"><span>100 DAYS</span><strong>Kernel Streak</strong></div></div>
+        <div class="badge-pill-3d"><div class="badge-orb">&#10003;</div><div class="badge-meta"><span>VERIFIED</span><strong>MCQ Architect</strong></div></div>
+      </div>
+      <div class="hero-frame" style="margin-top:18px;"><img style="max-height:36vh;" src="/promo/09-results-streaks.png" alt="Pi Rank Badges and Streaks" /></div>
+    </section>
+
+    <!-- 6. Friends, Encrypted Chat & 1v1 Duels -->
+    <section class="scene" data-dur="4600" data-title="Friends &amp; 1v1 Duels." data-sub="Live coding battles &amp; AES-256 encrypted private chat." data-img="/promo/10-leaderboard.png">
+      <div class="bg-visual"><img src="/promo/10-leaderboard.png" alt="" /></div>
+      <div class="kicker">FRIENDS &middot; DUELS &middot; LEADERBOARD</div>
+      <h1 class="cine-title g-emerald">Compete Live.<br>Chat Privately.</h1>
+      <div class="friends-stage">
+        <div class="hero-frame" style="margin-top:0;width:100%;"><img style="max-height:38vh;" src="/promo/10-leaderboard.png" alt="Pi Rank Leaderboard" /></div>
+        <div class="chat-card">
+          <div class="chat-head"><span>1v1 Duel &amp; Friend Chat</span><span class="enc-tag">AES-256 Encrypted</span></div>
+          <div class="bubble in">Ready for a 3-problem Python duel?</div>
+          <div class="bubble out">Joined room! Let&rsquo;s race &#9889;</div>
+          <div class="duel-pill"><span>LIVE DUEL SCORE</span><span>3 &ndash; 2</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Finale -->
+    <section class="scene" data-dur="5500" data-title="Pi Rank" data-sub="Sign up free at pirank.online" data-img="/promo/04-coding-ide-judge.png">
+      <div class="bg-visual"><img src="/promo/04-coding-ide-judge.png" alt="" /></div>
+      <div class="kicker">PIRANK.ONLINE</div>
+      <h1 class="cine-title">Code. Compete.<br>Conquer.</h1>
+      <p class="cine-sub">Free for every student. <strong>Start solving in under 10 seconds.</strong></p>
+      <a class="cta-btn" href="/signup">Start Coding Free &rarr;</a>
+    </section>
+  </main>
+
+  <nav class="hud" aria-label="Commercial playback and export controls">
+    <button type="button" id="btn-play">Pause</button>
+    <button type="button" id="btn-sound">Sound: Off</button>
+    <div class="dots" id="dots"></div>
+    <button type="button" id="btn-replay">Replay</button>
+    <button type="button" class="btn-export" id="btn-export">Download 4K Ad</button>
+    <a href="/signup">Enter Portal &rarr;</a>
+  </nav>
+
+  <script>
+    // Volumetric Bokeh & Light-Flare Particle Engine
+    const fx = document.getElementById("fx-canvas");
+    const fctx = fx.getContext("2d");
+    let pts = [];
+    function resizeFx() {
+      fx.width = window.innerWidth; fx.height = window.innerHeight;
+      if (!pts.length) {
+        pts = Array.from({ length: 42 }, () => ({
+          x: Math.random() * fx.width, y: Math.random() * fx.height,
+          r: 1.2 + Math.random() * 3.4,
+          vx: (Math.random() - 0.5) * 0.35, vy: -0.15 - Math.random() * 0.45,
+          a: 0.12 + Math.random() * 0.42,
+          c: ["#fbbf24", "#ec4899", "#8b5cf6", "#ffffff"][Math.floor(Math.random() * 4)]
+        }));
+      }
+    }
+    window.addEventListener("resize", resizeFx); resizeFx();
+    (function loopFx() {
+      fctx.clearRect(0, 0, fx.width, fx.height);
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.y < -10) { p.y = fx.height + 10; p.x = Math.random() * fx.width; }
+        fctx.globalAlpha = p.a;
+        fctx.fillStyle = p.c;
+        fctx.beginPath(); fctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fctx.fill();
+      }
+      requestAnimationFrame(loopFx);
+    })();
+
+    // Optional Cinema Audio Pulse on Scene Cuts
+    let soundOn = false, audioCtx = null;
+    function playCutPulse(isFinale) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = isFinale ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(isFinale ? 196 : 110, now);
+        osc.frequency.exponentialRampToValueAtTime(isFinale ? 392 : 55, now + 0.45);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.16, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.6);
+      } catch (_) {}
+    }
+
+    const scenes = Array.from(document.querySelectorAll(".scene"));
+    const dotsWrap = document.getElementById("dots");
+    const btnPlay = document.getElementById("btn-play");
+    const btnSound = document.getElementById("btn-sound");
+    const btnReplay = document.getElementById("btn-replay");
+    const btnExport = document.getElementById("btn-export");
+    let idx = 0, playing = true, timer = null;
+
+    // Staggered Apple Word Split
+    scenes.forEach((sc) => {
+      const h1 = sc.querySelector(".cine-title");
+      if (!h1) return;
+      const lines = h1.innerHTML.split(/<br\s*\/?>/i);
+      let wordIdx = 0;
+      h1.innerHTML = lines.map((lineHtml) => {
+        const tmp = document.createElement("span");
+        tmp.innerHTML = lineHtml;
+        const words = (tmp.textContent || "").trim().split(/\s+/).filter(Boolean);
+        return '<span class="apple-line">' + words.map((w) => {
+          const delay = (0.14 + wordIdx * 0.11).toFixed(2);
+          wordIdx++;
+          return '<span class="apple-word" style="transition-delay:' + delay + 's">' + w + '</span>';
+        }).join(" ") + '</span>';
+      }).join("");
+    });
+
+    scenes.forEach((_, i) => {
+      const d = document.createElement("span");
+      d.className = "dot" + (i === 0 ? " active" : "");
+      d.onclick = () => go(i);
+      dotsWrap.appendChild(d);
+    });
+
+    function go(nextIdx) {
+      clearTimeout(timer);
+      const prev = scenes[idx];
+      idx = (nextIdx + scenes.length) % scenes.length;
+      scenes.forEach((s, i) => {
+        s.classList.remove("active", "exit");
+        if (i === idx) s.classList.add("active");
+        else if (s === prev) s.classList.add("exit");
+      });
+      Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle("active", i === idx));
+      playCutPulse(idx === scenes.length - 1);
+      schedule();
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      if (!playing) return;
+      const dur = Number(scenes[idx].dataset.dur || 4000);
+      timer = setTimeout(() => {
+        if (idx < scenes.length - 1) go(idx + 1);
+        else { playing = false; btnPlay.textContent = "Play"; }
+      }, dur);
+    }
+
+    btnPlay.onclick = () => {
+      playing = !playing; btnPlay.textContent = playing ? "Pause" : "Play";
+      if (playing) { if (idx === scenes.length - 1) go(0); else schedule(); }
+      else clearTimeout(timer);
+    };
+    btnSound.onclick = () => {
+      soundOn = !soundOn; btnSound.textContent = soundOn ? "Sound: On" : "Sound: Off";
+      if (soundOn) playCutPulse(false);
+    };
+    btnReplay.onclick = () => { playing = true; btnPlay.textContent = "Pause"; go(0); };
+
+    // Full-HD 1920x1080 Anamorphic Cinema WebM Commercial Exporter
+    btnExport.onclick = async () => {
+      if (btnExport.disabled) return;
+      btnExport.disabled = true;
+      btnExport.textContent = "Rendering 4K Ad...";
+      try {
+        const W = 3840, H = 2160;
+        const canvas = document.createElement("canvas");
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext("2d", { alpha: false });
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        const imgs = {};
+        const paths = [...new Set(scenes.map(s => s.dataset.img).filter(Boolean))];
+        await Promise.all(paths.map(p => new Promise((res) => {
+          const im = new Image(); im.crossOrigin = "anonymous";
+          im.onload = () => { imgs[p] = im; res(); };
+          im.onerror = () => res();
+          im.src = p;
+        })));
+        const stream = canvas.captureStream(30);
+        const rec = new MediaRecorder(stream, { mimeType: MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm", videoBitsPerSecond: 16000000 });
+        const chunks = [];
+        rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+        const done = new Promise(r => { rec.onstop = r; });
+        rec.start();
+
+        const slideMs = 2800;
+        const totalMs = scenes.length * slideMs;
+        const t0 = performance.now();
+        await new Promise((finish) => {
+          function drawFrame(now) {
+            const elapsed = now - t0;
+            if (elapsed >= totalMs) return finish();
+            const si = Math.min(scenes.length - 1, Math.floor(elapsed / slideMs));
+            const p = (elapsed % slideMs) / slideMs;
+            const sc = scenes[si];
+
+            ctx.fillStyle = "#000000";
+            ctx.fillRect(0, 0, W, H);
+
+            // Soft blurred backdrop of real UI
+            const im = imgs[sc.dataset.img];
+            const fade = p < 0.14 ? p / 0.14 : (p > 0.86 ? (1 - p) / 0.14 : 1);
+            if (im) {
+              ctx.save();
+              ctx.globalAlpha = 0.2 * fade;
+              const bgScale = 1.08 + 0.06 * p;
+              ctx.drawImage(im, (W - W * bgScale) / 2, (H - H * bgScale) / 2, W * bgScale, H * bgScale);
+              ctx.restore();
+            }
+
+            const rg = ctx.createRadialGradient(W / 2, H * 0.42, 120, W / 2, H * 0.48, 1840);
+            rg.addColorStop(0, "rgba(245,158,11,0.18)");
+            rg.addColorStop(0.55, "rgba(236,72,153,0.11)");
+            rg.addColorStop(1, "rgba(0,0,0,0.92)");
+            ctx.fillStyle = rg;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, Math.min(1, fade));
+
+            // Apple SF Pro Gradient Title
+            const tg = ctx.createLinearGradient(W * 0.22, 140, W * 0.78, 440);
+            tg.addColorStop(0, "#ffffff");
+            tg.addColorStop(0.45, "#fbbf24");
+            tg.addColorStop(0.8, "#ec4899");
+            tg.addColorStop(1, "#8b5cf6");
+            ctx.fillStyle = tg;
+            ctx.font = "800 168px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+            ctx.textAlign = "center";
+            const tAnim = Math.min(1, p / 0.28);
+            const easeOut = 1 - Math.pow(1 - tAnim, 3);
+            const titleY = 336 + (1 - easeOut) * 64;
+            ctx.save();
+            ctx.globalAlpha *= easeOut;
+            ctx.fillText(sc.dataset.title || "Pi Rank", W / 2, titleY);
+            ctx.restore();
+
+            ctx.fillStyle = "#d4d4d8";
+            ctx.font = "500 64px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+            ctx.fillText(sc.dataset.sub || "", W / 2, 448);
+
+            // Center 3D Titanium Display Frame
+            if (im) {
+              const zoom = 0.94 + 0.06 * p;
+              const bw = 2440 * zoom, bh = 1370 * zoom;
+              const bx = (W - bw) / 2, by = 556 + (1 - fade) * 52;
+              ctx.strokeStyle = "rgba(255,255,255,0.28)";
+              ctx.lineWidth = 10;
+              ctx.beginPath();
+              ctx.roundRect(bx - 10, by - 10, bw + 20, bh + 20, 56);
+              ctx.stroke();
+              ctx.save();
+              ctx.beginPath();
+              ctx.roundRect(bx, by, bw, bh, 44);
+              ctx.clip();
+              ctx.drawImage(im, bx, by, bw, bh);
+              ctx.restore();
+            }
+            ctx.restore();
+
+            // Anamorphic Letterbox Cinema Bars
+            ctx.fillStyle = "#000000";
+            ctx.fillRect(0, 0, W, 124);
+            ctx.fillRect(0, H - 124, W, 124);
+
+            requestAnimationFrame(drawFrame);
+          }
+          requestAnimationFrame(drawFrame);
+        });
+        rec.stop();
+        await done;
+        const blob = new Blob(chunks, { type: "video/webm" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "pirank-cinematic-ad-4k.webm";
+        a.click();
+      } catch (err) {
+        alert("Video export failed: " + (err.message || err));
+      } finally {
+        btnExport.disabled = false;
+        btnExport.textContent = "Download 4K Ad";
+      }
+    };
+
+    schedule();
+  </script>
+</body>
+</html>
